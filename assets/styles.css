@@ -4,6 +4,7 @@
   --fg: #ffffff;
   --muted: #9a9a9a;
   --line: rgba(255, 255, 255, 0.2);
+  --accent: #ffffff;
 
   /* Typography */
   --font-ui: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -77,9 +78,9 @@ body::before {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5%;
+  gap: 16px;
 
-  padding: 0 0 20px;
+  padding: 16px 16px 20px;
   border-bottom: 3px solid var(--line);
 }
 
@@ -145,6 +146,15 @@ body::before {
   padding: 90px 20%;
 }
 
+.main--gallery {
+  display: block;
+  flex: 1;
+  width: 100%;
+  padding: 0;
+  gap: 0;
+  overflow-x: clip;
+}
+
 .eyebrow {
   margin: 0;
 
@@ -208,6 +218,151 @@ body::before {
   background-color: var(--fg);
 }
 
+.normal_body {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 1rem;
+  text-align: justify;
+}
+
+/* ========================================
+   GRIGLIA 3x3 FULLSCREEN (NO OVERLAP)
+======================================== */
+
+.grid-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, auto);
+  align-items: stretch;
+  justify-items: stretch;
+
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #111;
+  cursor: pointer;
+  overflow: hidden;
+  transform: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tile img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  backface-visibility: hidden;
+  transform: translateZ(0) scale(1);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+@media (hover: hover) {
+  .tile:hover,
+  .tile:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: -2px;
+    z-index: 2;
+  }
+
+  .tile:hover img,
+  .tile:focus-visible img {
+    transform: translateZ(0) scale(1.03);
+    filter: brightness(1.06);
+  }
+}
+
+/* ========================================
+   LIGHTBOX (MODALE)
+======================================== */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 85vh;
+  text-align: center;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-caption {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+.lightbox-btn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(30, 41, 59, 0.85);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.lightbox-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.prev { left: 18px; }
+.next { right: 18px; }
+
+.close {
+  top: 20px;
+  right: 20px;
+  transform: none;
+  font-size: 1.2rem;
+}
+
 /* ========================================
    FOOTER
 ======================================== */
@@ -260,6 +415,10 @@ body::before {
     padding: 55px 16px;
   }
 
+  .main--gallery {
+    padding: 0;
+  }
+
   .eyebrow {
     font-size: clamp(1.5rem, 8vw, 2.2rem);
     letter-spacing: 0.04em;
@@ -307,6 +466,10 @@ body::before {
     padding: 35px 12px;
   }
 
+  .main--gallery {
+    padding: 0;
+  }
+
   .title {
     font-size: 22vw;
   }
@@ -327,11 +490,4 @@ body::before {
     justify-content: center;
     text-align: center;
   }
-}
-
-.normal_body {
-  font-family: var(--font-ui);
-  font-weight: 500;
-  font-size: 1rem;
-  text-align: justify;
 }
